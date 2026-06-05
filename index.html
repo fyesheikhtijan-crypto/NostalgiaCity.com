@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>NostalgiaCity</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- Navigation -->
+  <nav class="site-nav">
+    <button class="nav-hamburger" onclick="toggleMobileMenu()" aria-label="Menu">&#8801;</button>
+    <div class="nav-links">
+      <a href="index.html" class="active">Home</a>
+      <a href="movie_archive.html">Movie Archive</a>
+      <a href="request_form.html">Request Form</a>
+    </div>
+    <div class="nav-mobile-menu" id="mobile-menu">
+      <a href="index.html">Home</a>
+      <a href="movie_archive.html">Movie Archive</a>
+      <a href="request_form.html">Request Form</a>
+    </div>
+  </nav>
+
+  <!-- Hero / Welcome -->
+  <div class="page-content">
+    <h1 class="home-title">Welcome to NostalgiaCity</h1>
+    <p class="home-intro">
+      Welcome to Nostalgiacity.com - Your gateway to the golden age of cinema.
+      Dive into classic movies, hidden gems, and unforgettable stories that defined a generation.
+      Prepare yourself for a journey that will stick with you for life. Relive the magic of the
+      films that made us fall in love with storyline. Enjoy!!!
+    </p>
+  </div>
+
+  <!-- Featured section -->
+  <div class="page-content">
+    <h3 class="section-heading">Featured &#8212; Top Picks of the Month</h3>
+
+    <!-- Gallery -->
+    <div class="gallery">
+      <div class="gallery-item">
+        <a href="#" onclick="openLightbox('website resources/harry_potter.webp'); return false;">
+          <img src="website resources/rwb_1.jpg" alt="Harry Potter">
+        </a>
+      </div>
+      <div class="gallery-item">
+        <a href="#" onclick="openLightbox('website resources/goldmember.jpg'); return false;">
+          <img src="website resources/rwb_2.jpg" alt="Austin Powers Goldmember">
+        </a>
+      </div>
+      <div class="gallery-item">
+        <a href="#" onclick="openLightbox('website resources/star_wars.webp'); return false;">
+          <img src="website resources/rwb_3.jpg" alt="Star Wars">
+        </a>
+      </div>
+    </div>
+
+    <!-- Accordions -->
+    <div class="accordion">
+      <button class="accordion-btn" onclick="toggleAccordion(this)">
+        Home <span class="accordion-indicator"></span>
+      </button>
+      <div class="accordion-body">
+        <div class="accordion-body-inner">Return to today's highlights and featured collections.</div>
+      </div>
+    </div>
+
+    <div class="accordion">
+      <button class="accordion-btn" onclick="toggleAccordion(this)">
+        Movie Archive <span class="accordion-indicator"></span>
+      </button>
+      <div class="accordion-body">
+        <div class="accordion-body-inner">Curated collection of the gems from the early 2000s.</div>
+      </div>
+    </div>
+
+    <div class="accordion">
+      <button class="accordion-btn" onclick="toggleAccordion(this)">
+        Request Form <span class="accordion-indicator"></span>
+      </button>
+      <div class="accordion-body">
+        <div class="accordion-body-inner">Connect with us and tell us other precious parts of history you would like to preserve and enjoy!!!</div>
+      </div>
+    </div>
+
+    <!-- About -->
+    <div style="margin-top: 20px;">
+      <span class="about-heading">About NostalgiaCity</span>
+      <p class="about-body">
+        Nostgiacity.com was created for movie lovers who believe the 2000s still shine bright, a home
+        for fans who cherish the energy, creativity, and cultural shifts that defined cinema at the start
+        of the new millennium. The site celebrates and preserves the unique magic of 2000s filmmaking —
+        from stylish teen comedies and genre-defining superhero films to groundbreaking fantasy epics that
+        shaped the decade. Beyond sharing movies, Nostalgiacity.com explores the emotional and cultural
+        impact of 2000s cinema through personal essays, deep-dive analyses, and reflections on how these
+        stories influenced a generation. The platform also documents restoration efforts and the evolving
+        digital preservation of early 2000s media, offering insights into the challenges of maintaining
+        films created during a rapid technological transition. Altogether, it serves as a digital sanctuary
+        for fans who believe the 2000s aren't just a decade to remember, but a cinematic era worth
+        experiencing repeatedly.
+      </p>
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <div class="footer-text">
+    <p>&#169;Nostgiacity.com | Follow us on Instagram &amp; YouTube</p>
+  </div>
+
+  <!-- Lightbox -->
+  <div id="nc-lightbox">
+    <button id="nc-lightbox-close" onclick="closeLightbox()">&times;</button>
+    <button id="nc-lightbox-prev" onclick="shiftLightbox(-1)">&#10094;</button>
+    <img id="nc-lightbox-img" src="" alt="">
+    <button id="nc-lightbox-next" onclick="shiftLightbox(1)">&#10095;</button>
+    <div id="nc-lightbox-dots"></div>
+  </div>
+
+  <script>
+    var posters = [
+      { src: 'website resources/harry_potter.webp',  alt: 'Harry Potter' },
+      { src: 'website resources/goldmember.jpg',      alt: 'Austin Powers Goldmember' },
+      { src: 'website resources/star_wars.webp',      alt: 'Star Wars' }
+    ];
+    var currentIndex = 0;
+
+    function toggleMobileMenu() {
+      document.getElementById('mobile-menu').classList.toggle('open');
+    }
+    function toggleAccordion(btn) {
+      btn.classList.toggle('active');
+      var body = btn.nextElementSibling;
+      body.style.maxHeight = body.style.maxHeight ? null : body.scrollHeight + 'px';
+    }
+
+    function openLightbox(src) {
+      var idx = posters.findIndex(function(p) { return p.src === src; });
+      currentIndex = idx >= 0 ? idx : 0;
+      renderLightbox();
+      document.getElementById('nc-lightbox').classList.add('open');
+    }
+
+    function closeLightbox() {
+      document.getElementById('nc-lightbox').classList.remove('open');
+    }
+
+    function shiftLightbox(dir) {
+      currentIndex = (currentIndex + dir + posters.length) % posters.length;
+      renderLightbox();
+    }
+
+    function renderLightbox() {
+      var p = posters[currentIndex];
+      var img = document.getElementById('nc-lightbox-img');
+      img.style.opacity = '0';
+      setTimeout(function() {
+        img.src = p.src;
+        img.alt = p.alt;
+        img.style.opacity = '1';
+      }, 150);
+
+      // Dots
+      var dotsEl = document.getElementById('nc-lightbox-dots');
+      dotsEl.innerHTML = '';
+      posters.forEach(function(_, i) {
+        var dot = document.createElement('span');
+        dot.className = 'nc-dot' + (i === currentIndex ? ' active' : '');
+        dot.onclick = function() { currentIndex = i; renderLightbox(); };
+        dotsEl.appendChild(dot);
+      });
+    }
+
+    // Close on backdrop click (not on nav buttons or image)
+    document.getElementById('nc-lightbox').addEventListener('click', function(e) {
+      if (e.target === this) closeLightbox();
+    });
+
+    // Keyboard navigation
+    document.addEventListener('keydown', function(e) {
+      if (!document.getElementById('nc-lightbox').classList.contains('open')) return;
+      if (e.key === 'ArrowLeft')  shiftLightbox(-1);
+      if (e.key === 'ArrowRight') shiftLightbox(1);
+      if (e.key === 'Escape')     closeLightbox();
+    });
+  </script>
+
+</body>
+</html>
